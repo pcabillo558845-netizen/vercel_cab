@@ -1,0 +1,185 @@
+/* Global body background: ensures background fills entire viewport */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-image: linear-gradient(rgba(0,188,212,0.45), rgba(0,96,100,0.45)), url('images/landing-bg.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Navbar styles */
+nav {
+    background-color: #333;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+ 
+ 
+nav .logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+ 
+ 
+nav ul, .nav-left-links, .nav-right-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.nav-left { display:flex; align-items:center; gap:20px; }
+.nav-left .logo { margin-right: 6px; }
+
+.nav-right-links { margin-left: auto; }
+ 
+ 
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+ 
+ 
+nav ul li a:hover {
+    color: #00bcd4;
+}
+ 
+ 
+/* Landing page styles */
+.landing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Hero layout: two-column on wide screens, stacked on narrow */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    width: 100%;
+    padding: 20px;
+}
+
+.hero-content {
+    flex: 1 1 480px;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+}
+
+.hero-content p {
+    font-size: 1.125rem;
+    margin-bottom: 18px;
+    color: rgba(255,255,255,0.95);
+}
+
+.cta {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #fff;
+    color: #006064;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.hero-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+
+.cta.primary {
+    background-color: #00bcd4;
+    color: #fff;
+}
+
+.cta.secondary {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.55);
+    padding: 10px 20px;
+}
+
+.hero-figure {
+    flex: 0 0 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#hero-portrait {
+    width: 100%;
+    height: auto;
+    max-width: 420px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    background: rgba(255,255,255,0.02);
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column-reverse;
+        gap: 18px;
+    }
+    .hero-content { text-align: center; }
+    .hero-figure { flex: 0 0 320px; }
+    .hero-content h1 { font-size: 2.25rem; }
+}
+
+/* Hero socials */
+.hero-socials { display:flex; gap:10px; align-items:center; margin-top:16px }
+.hero-socials a { display:inline-flex; width:40px; height:40px; align-items:center; justify-content:center; background: rgba(255,255,255,0.06); border-radius:8px; color:#fff; text-decoration:none }
+.hero-socials a svg { width:18px; height:18px; fill:currentColor }
+.hero-socials a:hover { background: rgba(255,255,255,0.14) }
+
+@media (max-width: 600px) {
+    .hero-socials a { width:34px; height:34px }
+    .hero-socials a svg { width:16px; height:16px }
+}
+
+/* Footer */
+.site-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+.site-footer .footer-content { display:flex; gap:16px; align-items:center; }
+.footer-email { color: rgba(255,255,255,0.95); text-decoration:none; font-weight:600 }
+/* footer socials removed (kept hero socials) */
+
+/* Ensure page content won't be hidden behind the fixed footer */
+main, .landing { padding-bottom: 100px; }
